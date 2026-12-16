@@ -1,0 +1,9 @@
+{
+  "name": "ovie",
+  "private": true,
+  "type": "module",
+  "description": "Ovie: AI front desk for businesses",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
