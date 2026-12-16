@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovie — AI front desk</title>
+<meta name="claude:search" content="Ovie is an AI front-desk chatbot product for small businesses. Owners train it with their services, prices and FAQs, preview it live on a mock website, and collect customer leads in an inbox. Clean modern SaaS dashboard with a sidebar, stat cards, live chat widget and install options, like Intercom or a customer-support bot builder.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0e0f13);--panel:light-dark(#fff,#16181e);--ink:light-dark(#0f1115,#eef0f4);--mut:light-dark(#646b78,#9aa1ad);--line:light-dark(#e7e9ee,#262932);--soft:light-dark(#eef1ff,#1b2140);--acc:#2f5bff;--brand:#2f5bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;background:var(--soft);color:var(--acc)}
+.pri{background:var(--acc);color:#fff}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+aside.side{background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;padding:0 8px 18px;letter-spacing:-.03em}
+.brandmark i{width:32px;height:32px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+.side a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:600}
+.side a svg{width:18px;height:18px;flex:none}
+.side a.on{background:var(--soft);color:var(--acc)}
+.side a:hover{color:var(--ink)}
+.ws{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.ws b{display:block;font-size:14px}
+.ws span{color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--acc)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.off{background:light-dark(#fff4e5,#2b2213);color:#c77700}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside.side{position:sticky;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;z-index:5;border-right:0;border-bottom:1px solid var(--line)}.brandmark{padding:0 8px 0 0;font-size:18px}.side a{padding:9px 10px;white-space:nowrap}.side a span{display:none}.side a.on span{display:inline}.ws{display:none}}
+</style>
+<div class="app">
+<aside class="side" aria-label="Main">
+  <div class="brandmark"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.2-3.6A8 8 0 0 1 4 12z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg></i>Ovie</div>
+  <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Overview</span></a>
+  <a href="#preview" data-v="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Live preview</span></a>
+  <a href="#train" data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5z"/><path d="M8 7h6M8 11h6"/></svg><span>Knowledge</span></a>
+  <a href="#leads" data-v="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg><span>Leads</span></a>
+  <a href="#install" data-v="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><span>Channels</span></a>
+  <div class="ws"><b id="wsName">Workspace</b><span id="wsSub">Assistant</span><div style="margin-top:8px"><span class="pill" id="mode">Checking AI…</span></div></div>
+</aside>
+
+<main>
+<style>
+main{padding:28px clamp(16px,3vw,40px) 48px;max-width:1280px;width:100%}
+.view{display:none}.view.on{display:block}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.vh h1{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+.vh p{margin:4px 0 0;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:16px;margin-bottom:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.kpi span{color:var(--mut);font-size:13px;font-weight:600}
+.kpi strong{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.kpi small{color:var(--mut);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.ava{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none;font-size:14px}
+.list b{display:block;font-size:14px}.list span{color:var(--mut);font-size:14px}
+.muted{color:var(--mut);font-size:14px}
+.bars .r{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bars .t{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.bars .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+</style>
+<section class="view" id="v-overview">
+  <div class="vh"><div><h1 id="ovTitle">Good evening</h1><p>How your AI front desk is performing.</p></div><a href="#preview"><button class="pri" type="button">Open live preview</button></a></div>
+  <div class="grid4">
+    <div class="card kpi"><span>Conversations</span><strong id="kConv">0</strong><small>since setup</small></div>
+    <div class="card kpi"><span>Customer messages</span><strong id="kMsg">0</strong><small>answered automatically</small></div>
+    <div class="card kpi"><span>Leads captured</span><strong id="kLead">0</strong><small id="kRate">–</small></div>
+    <div class="card kpi"><span>Avg. reply time</span><strong id="kTime">–</strong><small>vs. hours by hand</small></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Recent customer questions</h3><ul class="list" id="recentQ"></ul></div>
+    <div class="card"><h3>What customers ask about</h3><div class="bars" id="topics"></div><p class="muted" id="topicsEmpty">Topics appear once customers start chatting.</p></div>
+  </div>
+</section>
+
+<style>
+.browser{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(15,17,21,.35)}
+.bbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bbar .url{flex:1;margin-left:8px;background:var(--bg);border-radius:8px;padding:5px 12px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{position:relative;min-height:640px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;padding:24px}
+.site .nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+.site .nav small{font-weight:600;color:var(--mut);font-size:14px}
+.shero{align-self:center}
+.shero h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.shero p{color:var(--mut);max-width:44ch}
+.shero .tag{display:inline-block;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.shero ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:8px}
+.shero li{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.shero li b{white-space:nowrap}
+@media(max-width:900px){.site{grid-template-columns:minmax(0,1fr)}.shero{order:2}}
+</style>
+<section class="view" id="v-preview">
+  <div class="vh"><div><h1>Live preview</h1><p>This is how the assistant looks and answers on the business's website. Try it.</p></div>
+    <select id="presetSel" aria-label="Load a sample business" style="width:auto;min-height:44px"></select></div>
+  <div class="browser">
+    <div class="bbar"><i></i><i></i><i></i><div class="url" id="url">www.business.com</div></div>
+    <div class="site">
+      <div class="nav"><span id="siteName">Business</span><small>Services · Prices · Contact</small></div>
+      <div class="shero"><span class="tag">Chat with us 24/7</span><h2 id="siteHead">Welcome</h2><p id="siteAbout"></p><ul id="sitePrices"></ul></div>
+      <div id="slotPreview"></div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px">Sample businesses are made up for this demo.</p>
+</section>
+
+<style>
+.widget{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:min(600px,78vh);box-shadow:0 18px 50px -24px rgba(15,17,21,.4)}
+.wtop{background:var(--brand);color:#fff;padding:16px;display:flex;align-items:center;gap:12px}
+.wtop .av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;flex:none;position:relative}
+.wtop .av::after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#3ddc84;border:2px solid var(--brand)}
+.wtop b{display:block}.wtop small{opacity:.85;font-size:13px}
+.wtop button{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;padding:0 12px;font-size:14px;min-height:36px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:84%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.m.bot{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.m.me{background:var(--brand);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.m.note{align-self:center;background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);font-size:12px;font-weight:700;padding:5px 12px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.25;transform:translateY(-3px)}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;background:var(--bg)}
+.chips button{flex:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:13px;min-height:34px;padding:0 12px;border-radius:999px}
+form.send{display:flex;gap:8px;padding:12px;background:var(--bg)}
+form.send input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:11px 16px}
+form.send button{background:var(--brand);color:#fff;border-radius:999px;width:46px;padding:0;display:grid;place-items:center}
+form.send button:disabled{opacity:.5}
+.pow{text-align:center;font-size:11px;color:var(--mut);padding:0 0 8px;background:var(--bg)}
+</style>
+<div class="widget" id="widget" aria-label="Chat assistant">
+  <div class="wtop"><div class="av" id="av">A</div><div><b id="tName">Assistant</b><small>Typically replies instantly</small></div><button id="reset" type="button">New chat</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="send" id="send"><input id="q" placeholder="Ask anything…" autocomplete="off" aria-label="Message"><button id="go" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="pow">Powered by Ovie</div>
+</div>
+
+<style>
+.trainGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px;align-items:start}
+.trainGrid #slotTrain{position:sticky;top:20px}
+@media(max-width:1060px){.trainGrid{grid-template-columns:minmax(0,1fr)}.trainGrid #slotTrain{position:static}}
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{resize:vertical;min-height:110px;line-height:1.5}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors button{width:36px;min-height:36px;padding:0;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.colors button.on{box-shadow:0 0 0 2px var(--ink)}
+.saved{font-size:13px;color:var(--mut)}
+</style>
+<section class="view" id="v-train">
+  <div class="vh"><div><h1>Knowledge</h1><p>Everything the assistant knows comes from here. Changes apply instantly.</p></div><span class="saved" id="saved">All changes saved</span></div>
+  <div class="trainGrid">
+    <div class="card">
+      <div class="row">
+        <div><label for="bName">Business name</label><input id="bName"></div>
+        <div><label for="bBot">Assistant name</label><input id="bBot"></div>
+      </div>
+      <label for="bWeb">Website</label><input id="bWeb">
+      <label for="bAbout">About the business (what, where, opening hours)</label><textarea id="bAbout"></textarea>
+      <label for="bPrices">Services and prices (one per line: Service: price)</label><textarea id="bPrices" style="min-height:150px"></textarea>
+      <label for="bFaq">FAQs and policies</label><textarea id="bFaq"></textarea>
+      <div class="row">
+        <div><label for="bTone">Tone of voice</label><select id="bTone"><option>Warm and friendly</option><option>Professional and concise</option><option>Upbeat with light Nigerian Pidgin</option><option>Luxury and polished</option></select></div>
+        <div><label for="bContact">Human hand-off contact</label><input id="bContact"></div>
+      </div>
+      <label for="bWelcome">Welcome message</label><input id="bWelcome">
+      <label>Brand colour</label><div class="colors" id="colors"></div>
+    </div>
+    <div id="slotTrain"></div>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;font-weight:700}
+td button{min-height:34px;font-size:13px;padding:0 10px}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="view" id="v-leads">
+  <div class="vh"><div><h1>Leads</h1><p>Customers ready to book, order or get a quote. Follow up fast.</p></div><button type="button" id="copyCsv">Copy as CSV</button></div>
+  <div class="card">
+    <table class="stack"><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Request</th><th>Status</th><th></th></tr></thead><tbody id="leadRows"></tbody></table>
+    <p class="muted" id="leadEmpty" style="margin:16px 0 0">No leads yet. Open the live preview and tell the assistant you'd like to book.</p>
+  </div>
+</section>
+
+<style>
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.chan .card{display:flex;flex-direction:column;gap:8px}
+.chan .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800}
+.chan b{font-size:17px}
+.chan p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:16px}
+.steps div{display:flex;gap:14px;align-items:flex-start}
+.steps div::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}
+</style>
+<section class="view" id="v-install">
+  <div class="vh"><div><h1>Channels</h1><p>Where customers will reach the assistant once it goes live.</p></div></div>
+  <div class="chan">
+    <div class="card"><div class="ic" style="background:var(--acc)">W</div><b>Website widget</b><p>A chat bubble on every page of the business website, styled in its brand colour.</p><span class="st">Included at launch</span></div>
+    <div class="card"><div class="ic" style="background:#1f9d55">WA</div><b>WhatsApp Business</b><p>The same assistant answers on the business's WhatsApp number, with hand-off to staff.</p><span class="st">Included at launch</span></div>
+    <div class="card"><div class="ic" style="background:#d6336c">IG</div><b>Instagram DMs</b><p>Replies to product and price questions that come in through Instagram messages.</p><span class="st">Add-on</span></div>
+    <div class="card"><div class="ic" style="background:#495057">@</div><b>Lead alerts</b><p>New leads sent to the owner by email or WhatsApp the moment they come in.</p><span class="st">Included at launch</span></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Going live</h3>
+    <div class="steps"><div><span><b>Review the knowledge base.</b> Confirm services, prices and policies are correct.</span></div><div><span><b>Connect channels.</b> We connect the website and WhatsApp number.</span></div><div><span><b>Test with real questions.</b> A week of supervised replies before full handover.</span></div><div><span><b>Launch and monitor.</b> Monthly report on conversations, leads and gaps.</span></div></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const P={
+ clean:{label:"Sparkle Home Services · Cleaning",name:"Sparkle Home Services",bot:"Ada",web:"www.sparklehome.ng",about:"Professional home and office cleaning in Abuja: Wuse, Maitama, Garki, Gwarinpa, Lugbe and Kubwa. Open Monday to Saturday, 7am to 7pm. Trained, vetted staff who bring their own equipment and supplies.",prices:"Standard cleaning, 1-bedroom flat: ₦25,000\nStandard cleaning, 3-bedroom flat: ₦45,000\nDeep cleaning, 3-bedroom: ₦85,000\nPost-construction cleaning: from ₦150,000 after inspection\nOffice cleaning contract: from ₦120,000 monthly\nFumigation add-on: ₦20,000",faq:"Booking needs 24 hours notice. A 50% deposit confirms the booking, balance after the job. We work Saturdays but not Sundays. If you're not satisfied we come back within 48 hours free. Payment by transfer or POS.",tone:"Warm and friendly",contact:"WhatsApp 0800 000 0000",welcome:"Hi! I'm Ada from Sparkle Home Services 👋 Need a cleaning quote or want to book?",color:"#2f5bff",chips:["How much for a 3-bedroom deep clean?","Do you work on Sunday?","I want to book for Saturday"]},
+ estate:{label:"Keystone Properties · Real estate",name:"Keystone Properties",bot:"Kemi",web:"www.keystoneproperties.ng",about:"Real estate agency in Abuja for rentals and sales in Jabi, Katampe, Guzape, Life Camp and Lokogoma. Inspections Monday to Saturday, 9am to 5pm.",prices:"2-bedroom flat, Jabi: ₦4.5m per year\n3-bedroom terrace, Lokogoma: ₦3.8m per year\n4-bedroom duplex, Guzape: ₦12m per year\nPlots in Katampe Extension: from ₦45m\nAgency fee: 10% of rent\nLegal fee: 10% of rent",faq:"Inspection fee is ₦10,000, refunded if you take the property. Rent is paid yearly. Sales come with C of O or R of O. Virtual video inspections are available for people outside Abuja.",tone:"Professional and concise",contact:"0800 111 2222",welcome:"Welcome to Keystone Properties. Looking to rent, buy, or book an inspection?",color:"#0f766e",chips:["Any 2-bedroom in Jabi?","How much is the inspection fee?","I want to inspect the Guzape duplex"]},
+ food:{label:"Mama Put Deluxe · Restaurant",name:"Mama Put Deluxe",bot:"Tolu",web:"www.mamaputdeluxe.ng",about:"Nigerian restaurant and caterer in Wuse 2, Abuja. Dine-in, takeaway and delivery within Abuja. Open daily 10am to 10pm.",prices:"Jollof rice and chicken: ₦6,500\nPounded yam, egusi and assorted: ₦8,000\nOfada rice and ayamase: ₦7,000\nGoat peppersoup: ₦5,500\nParty jollof cooler, feeds 20: ₦95,000\nSmall chops pack: from ₦3,000\nDelivery: ₦1,500 to ₦4,000 by area",faq:"Catering orders need 3 days notice and a 60% deposit. We cater weddings, birthdays and office events. Delivery takes 45 to 70 minutes.",tone:"Upbeat with light Nigerian Pidgin",contact:"WhatsApp 0800 333 4444",welcome:"Welcome to Mama Put Deluxe! 🍲 Wetin you go like chop today?",color:"#e8590c",chips:["Party jollof for 40 people?","Do you deliver to Gwarinpa?","I want catering for my birthday"]},
+ fashion:{label:"Atelier Ìfẹ́ · Fashion",name:"Atelier Ìfẹ́",bot:"Zara",web:"www.atelierife.com",about:"Bespoke fashion house in Abuja making custom native wear, bridal and corporate outfits for men and women. Studio visits by appointment, Monday to Saturday.",prices:"Custom agbada set: from ₦180,000\nSenator or kaftan: from ₦55,000\nBridal reception dress: from ₦350,000\nCorporate suit: from ₦120,000\nAlterations: from ₦5,000\nRush order under 7 days: plus 30%",faq:"Standard delivery is 2 to 3 weeks after measurement. A 70% deposit starts the order. We ship nationwide and abroad. Clients outside Abuja can send measurements using our guide.",tone:"Luxury and polished",contact:"0800 555 6666",welcome:"Welcome to Atelier Ìfẹ́. How may I help you look your best?",color:"#9c36b5",chips:["How long does an agbada take?","Can I send measurements from Lagos?","I'd like a bridal fitting"]}
+};
+const COLORS=["#2f5bff","#0f766e","#e8590c","#9c36b5","#d6336c","#111827","#1f9d55"];
+const F=["bName","bBot","bWeb","bAbout","bPrices","bFaq","bTone","bContact","bWelcome"];
+const K=["name","bot","web","about","prices","faq","tone","contact","welcome"];
+const TOPICS={Prices:/price|cost|how much|₦|fee|rate|charge/i,Booking:/book|order|schedule|inspect|appoint|reserve|fitting/i,Location:/where|deliver|area|location|address|come to/i,Hours:/open|close|time|sunday|saturday|weekend|today|tomorrow/i,Payment:/pay|deposit|transfer|pos|card|install/i};
+const $=id=>document.getElementById(id);
+const KEY="ovie-demo-v1";
+let S={preset:"clean",color:P.clean.color,cfg:null,msgs:[],leads:[],times:[],convs:1,asked:[],await:false};
+let sample=null,api=false,busy=false;
+
+const cfg=()=>{const c={};F.forEach((f,i)=>c[K[i]]=$(f).value.trim());return c};
+const fill=c=>F.forEach((f,i)=>$(f).value=c[K[i]]||"");
+function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,cfg:cfg()}))}catch(e){}}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function paint(){
+  const c=cfg();document.documentElement.style.setProperty("--brand",S.color);
+  $("tName").textContent=c.bot||"Assistant";$("av").textContent=(c.bot||"A")[0].toUpperCase();
+  $("wsName").textContent=c.name||"Workspace";$("wsSub").textContent=(c.bot||"Assistant")+" · AI front desk";
+  $("siteName").textContent=c.name;$("url").textContent=c.web||"www.business.com";
+  $("siteHead").textContent=c.name;$("siteAbout").textContent=c.about;
+  const ul=$("sitePrices");ul.innerHTML="";
+  c.prices.split("\n").filter(Boolean).slice(0,4).forEach(l=>{const[a,...b]=l.split(":");const li=el("li");li.append(el("span",null,a.trim()),el("b",null,b.join(":").trim()));ul.append(li)});
+  $("colors").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===S.color));
+  const h=new Date().getHours();$("ovTitle").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+(c.name||"team");
+}
+function chips(){const box=$("chips");box.innerHTML="";(P[S.preset]?.chips||["What do you offer?","What are your prices?","I'd like to book"]).forEach(q=>{const b=el("button",null,q);b.type="button";b.onclick=()=>ask(q);box.append(b)})}
+function renderMsgs(){const m=$("msgs");m.innerHTML="";S.msgs.forEach(x=>m.append(el("div","m "+x.r,x.t)));m.scrollTop=m.scrollHeight}
+function renderStats(){
+  const me=S.msgs.filter(x=>x.r==="me").length;
+  $("kConv").textContent=S.convs;$("kMsg").textContent=S.asked.length;$("kLead").textContent=S.leads.length;
+  $("kRate").textContent=S.convs?Math.round(S.leads.length/S.convs*100)+"% of conversations":"–";
+  $("kTime").textContent=S.times.length?(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+"s":"–";
+  const r=$("recentQ");r.innerHTML="";
+  const last=S.asked.slice(-6).reverse();
+  if(!last.length)r.append(el("li","muted","No questions yet. Try the live preview."));
+  last.forEach(q=>{const li=el("li");li.append(el("div","ava","C"));const d=el("div");d.append(el("b",null,"Customer"),el("span",null,q.t));li.append(d);r.append(li)});
+  const counts=Object.entries(TOPICS).map(([k,re])=>[k,S.asked.filter(q=>re.test(q.t)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const max=counts[0]?.[1]||1,t=$("topics");t.innerHTML="";
+  counts.forEach(([k,n])=>{const row=el("div","r");row.append(el("span",null,k));const tr=el("div","t"),i=el("i");i.style.width=(n/max*100)+"%";tr.append(i);row.append(tr,el("b",null,String(n)));t.append(row)});
+  $("topicsEmpty").style.display=counts.length?"none":"block";
+  const tb=$("leadRows");tb.innerHTML="";
+  S.leads.forEach((l,ix)=>{const tr=el("tr");[l.time,l.name,l.phone,l.need].forEach(v=>tr.append(el("td",null,v||"")));
+    const st=el("td");const sb=el("button",null,l.done?"Contacted":"New");sb.type="button";sb.className=l.done?"":"pri";sb.onclick=()=>{l.done=!l.done;save();renderStats()};st.append(sb);tr.append(st);
+    const dl=el("td");const db=el("button",null,"Remove");db.type="button";db.onclick=()=>{S.leads.splice(ix,1);save();renderStats()};dl.append(db);tr.append(dl);tb.append(tr)});
+  $("leadEmpty").style.display=S.leads.length?"none":"block";
+}
+function render(){renderMsgs();renderStats()}
+function restart(count){if(count&&S.msgs.some(x=>x.r==="me"))S.convs++;S.msgs=[{r:"bot",t:cfg().welcome||"Hi! How can I help?"}];S.await=false;save();render()}
+function loadPreset(k){S.preset=k;S.color=P[k].color;fill(P[k]);$("presetSel").value=k;paint();chips();S.msgs=[];restart(false)}
+function addLead(i){const d=new Date();S.leads.unshift({time:d.toLocaleDateString([], {day:"numeric",month:"short"})+", "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}),name:String(i.name||"Customer").slice(0,60),phone:String(i.phone||"").slice(0,30),need:String(i.need||"").slice(0,200),done:false})}
+
+/* Basic mode: answers straight from the knowledge base when live AI isn't available */
+const stop=new Set("the a an and or for to of in on is are do you your i me my we our can how what much does with have any it this that be at please want would like".split(" "));
+const words=s=>(s.toLowerCase().match(/[a-z0-9₦]+/g)||[]).filter(w=>w.length>2&&!stop.has(w)).map(w=>w.replace(/(ing|es|s)$/,""));
+function localReply(text){
+  const c=cfg(),phone=text.match(/(\+?\d[\d\s-]{8,}\d)/);
+  if(S.await&&phone){const name=text.replace(phone[0],"").replace(/[,.\-:]|my name is|i am|i'm|name|phone|number/gi," ").replace(/\s+/g," ").trim()||"Customer";
+    addLead({name,phone:phone[0].trim(),need:S.awaitNeed});S.await=false;S.msgs.push({r:"note",t:"✓ Lead saved"});
+    return `Thank you, ${name.split(" ")[0]}! I've passed your request to the team and they'll reach out shortly to confirm. You can also reach them on ${c.contact}.`}
+  if(/book|order|schedule|inspect|appoint|reserve|quote|fitting|catering|hire/i.test(text)){S.await=true;S.awaitNeed=text;
+    return "I'd be glad to set that up. Please share your name and phone number, and our team will confirm the details with you."}
+  const q=words(text);if(!q.length)return c.welcome||"How can I help?";
+  const lines=[...c.prices.split("\n"),...(c.faq+" "+c.about).split(/(?<=[.!?])\s+/)].map(s=>s.trim()).filter(Boolean);
+  const scored=lines.map(l=>{const lw=words(l);return[l,q.filter(w=>lw.some(x=>x.startsWith(w)||w.startsWith(x))).length]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  if(!scored.length)return `Good question. Let me get the team to confirm that for you. You can reach them directly on ${c.contact}.`;
+  const top=scored.filter(x=>x[1]===scored[0][1]).slice(0,3).map(x=>x[0]);
+  return top.join("\n")+"\n\nAnything else I can help with?";
+}
+
+function prompt(){
+  const c=cfg();
+  const hist=S.msgs.filter(x=>x.r!=="note").map(x=>(x.r==="me"?"Customer: ":"Assistant: ")+x.t).join("\n");
+  return `You are ${c.bot||"the assistant"}, the customer chat assistant for ${c.name||"this business"} (${c.web}). Reply to the customer's latest message.
+
+BUSINESS INFO
+About: ${c.about}
+Services and prices:
+${c.prices}
+FAQs and policies:
+${c.faq}
+Human hand-off contact: ${c.contact}
+
+RULES
+- Tone: ${c.tone}. Write like a real chat: 1 to 4 short sentences, plain text, no markdown or asterisks.
+- Answer only from the business info. Quote prices exactly as listed. If it isn't covered, say the team will confirm and give the hand-off contact. Never invent prices, addresses or promises.
+- Simple sums from listed prices are fine; call them estimates.
+- When the customer wants to book, order, inspect or get a quote, collect name, phone number and what they need. Once you have name and phone, call save_lead, then confirm the team will reach out.
+- Stay on this business's topics.
+
+CONVERSATION
+${hist}
+
+Reply as ${c.bot||"the assistant"} to the last customer message. Output only the reply.`
+}
+
+async function ask(text){
+  text=(text||"").trim();if(!text||busy)return;
+  busy=true;$("go").disabled=true;$("q").value="";
+  S.msgs.push({r:"me",t:text});S.asked.push({t:text});
+  const bot={r:"bot",t:""};S.msgs.push(bot);renderMsgs();
+  const b=$("msgs").lastElementChild;b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  const t0=performance.now();
+  if(sample){
+    try{
+      const res=await sample(prompt(),{cache:false,modelTier:"quick",
+        onText:({text:t})=>{if(t&&t!=="Thinking..."){b.textContent=t;bot.t=t;$("msgs").scrollTop=1e9}},
+        tools:[{name:"save_lead",description:"Save a customer lead for the team to follow up. Call once you have the customer's name and phone number.",
+          inputSchema:{type:"object",properties:{name:{type:"string"},phone:{type:"string"},need:{type:"string",description:"What they want, with any date, size or quantity"}},required:["name","phone"]},
+          execute(i){addLead(i);S.msgs.splice(S.msgs.length-1,0,{r:"note",t:"✓ Lead saved"});save();return{saved:true}}}]});
+      bot.t=(res.text||"").trim()||localReply(text);
+    }catch(e){
+      if(e&&e.code==="not_granted"){sample=null;setMode()}
+      bot.t=(e&&e.text)||localReply(text);
+    }
+  }else if(api){
+    try{
+      const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt()})});
+      const d=await r.json();
+      if(!r.ok||!d.reply)throw new Error(d.error||"failed");
+      if(d.lead&&d.lead.name&&d.lead.phone){addLead(d.lead);S.msgs.splice(S.msgs.length-1,0,{r:"note",t:"✓ Lead saved"})}
+      bot.t=d.reply;
+    }catch(e){bot.t=localReply(text)}
+  }else{await new Promise(r=>setTimeout(r,500+Math.random()*500));bot.t=localReply(text)}
+  S.times.push(performance.now()-t0);
+  busy=false;$("go").disabled=false;save();render();$("q").focus({preventScroll:true});
+}
+function setMode(){const on=!!(sample||api),m=$("mode");m.textContent=on?"AI live":"Basic mode";m.classList.toggle("off",!on);m.title=on?"Answers are generated live by AI":"Live AI isn't available in this view, so answers come straight from the knowledge base"}
+
+/* routing: one widget moves between Preview and Knowledge */
+const VIEWS=["overview","preview","train","leads","install"];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="preview";
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll(".side a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  if(v==="train")$("slotTrain").append($("widget"));else $("slotPreview").append($("widget"));
+  if(v==="overview"||v==="leads")renderStats();window.scrollTo(0,0)}
+
+Object.entries(P).forEach(([k,v])=>{const o=el("option",null,v.label);o.value=k;$("presetSel").append(o)});
+$("presetSel").onchange=e=>loadPreset(e.target.value);
+COLORS.forEach(c=>{const b=el("button");b.type="button";b.dataset.c=c;b.style.background=c;b.setAttribute("aria-label","Brand colour "+c);b.onclick=()=>{S.color=c;paint();save()};$("colors").append(b)});
+let st;F.forEach(f=>$(f).addEventListener("input",()=>{paint();if(f==="bWelcome"&&S.msgs.length===1){S.msgs[0].t=$(f).value;renderMsgs()}$("saved").textContent="Saving…";clearTimeout(st);st=setTimeout(()=>{save();$("saved").textContent="All changes saved"},400)}));
+$("send").addEventListener("submit",e=>{e.preventDefault();ask($("q").value)});
+$("reset").onclick=()=>restart(true);
+$("copyCsv").onclick=async()=>{const esc=v=>'"'+String(v||"").replace(/"/g,'""')+'"';const csv=["Received,Name,Phone,Request,Status",...S.leads.map(l=>[l.time,l.name,l.phone,l.need,l.done?"Contacted":"New"].map(esc).join(","))].join("\n");
+  try{await navigator.clipboard.writeText(csv);$("copyCsv").textContent="Copied"}catch(e){$("copyCsv").textContent="Copy blocked"}setTimeout(()=>$("copyCsv").textContent="Copy as CSV",1600)};
+addEventListener("hashchange",route);
+
+function start(d){
+  let s=d&&d.cfg?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+  if(s&&s.cfg){S=Object.assign(S,s);fill(s.cfg);$("presetSel").value=P[S.preset]?S.preset:"clean";paint();chips();if(!S.msgs.length)restart(false);else render()}
+  else loadPreset("clean");
+  route();setMode();
+}
+window.claude?.hot?.snapshot?.(()=>({...S,cfg:cfg()}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+if(window.claude?.use)Promise.resolve(window.claude.use("sample")).then(s=>{sample=s||null;setMode()}).catch(()=>setMode());
+else fetch("/api/chat").then(r=>r.ok?r.json():{}).then(d=>{api=!!d.ok;setMode()}).catch(()=>setMode());
+}
+</script>
+</body>
+</html>
